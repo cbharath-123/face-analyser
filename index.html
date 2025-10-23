@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facial Emotion Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- face-api.js library -->
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Facial Emotion Analyzer</h1>
+        <div class="main-content">
+            <div class="video-container">
+                <video id="video" autoplay muted></video>
+                <canvas id="canvas"></canvas>
+            </div>
+            <div class="emotion-display">
+                <h2>Detected Emotion:</h2>
+                <p id="emotion" class="emotion-text">Waiting for detection...</p>
+            </div>
+        </div>
+        <div class="status" id="status">
+            <p>Loading models...</p>
+        </div>
+        <div class="controls">
+            <button id="startButton">Start Camera</button>
+            <button id="captureButton" disabled>Capture & Analyze</button>
+        </div>
+        <div class="captured-section" id="capturedSection" style="display: none;">
+            <h2>Captured Image Analysis</h2>
+            <div class="captured-container">
+                <canvas id="capturedCanvas"></canvas>
+                <div class="captured-results">
+                    <h3>Detailed Emotion Analysis:</h3>
+                    <div id="emotionBreakdown"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
